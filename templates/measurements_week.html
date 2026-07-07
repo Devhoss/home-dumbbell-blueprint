@@ -1,0 +1,20 @@
+{% import '_macros.html' as m %}
+<div class="page standard" id="measurements-week-{{ wk }}" data-bookmark data-bookmark-label="Week {{ wk }}" data-bookmark-level="2">
+  <div class="page-content">
+    {{ m.page_header('Reference & Tracking', 21) }}
+    <h3>Week {{ wk }} Measurements</h3>
+    <p class="lede" style="font-size:var(--fs-small);">Measure first thing in the morning, before eating or training, using the same tape measure and technique every time.</p>
+    <table class="mini-table">
+      <tr><th>Field</th><th>Value</th></tr>
+      {% for field in ['Date', 'Weight', 'Chest', 'Waist', 'Hips', 'Left Arm', 'Right Arm', 'Left Thigh', 'Right Thigh', 'Calves', 'Neck'] %}
+      <tr><td>{{ field }}</td><td class="blank"></td></tr>
+      {% endfor %}
+    </table>
+    <div class="card mt-4" style="min-height:60pt;">
+      <h4 class="mb-0">Notes</h4>
+      <div class="divider" style="margin:8pt 0;"></div>
+      <div class="divider" style="margin:8pt 0;"></div>
+    </div>
+    {{ m.page_footer('Week ' + wk|string + ' Measurements') }}
+  </div>
+</div>

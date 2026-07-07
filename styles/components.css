@@ -1,0 +1,299 @@
+/* ==========================================================================
+   COMPONENTS — the reusable design system
+   Every page in the book is composed from these building blocks only.
+   ========================================================================== */
+
+/* ---------- Page shell ---------- */
+.page {
+  position: relative;
+  min-height: 100%;
+  padding: 0 30pt; /* = 40px, unified to pt for consistency with the rest of the system */
+  page-break-after: always;
+  background: var(--color-white);
+}
+.page.on-dark { background: var(--color-bg); }
+.page:last-child { page-break-after: auto; }
+
+.page-content { padding: var(--sp-2); }
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-heading);
+  font-size: 8.5pt;
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+  border-bottom: 1px solid var(--color-line);
+  padding-bottom: var(--sp-2);
+  margin-bottom: var(--sp-4);
+}
+.on-dark .page-header { color: var(--color-on-dark-soft); border-bottom-color: var(--color-line-dark); }
+.page-header .mark { color: var(--color-primary); font-weight: 700; }
+.on-dark .page-header .mark { color: var(--color-accent); }
+
+.page-footer {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 8.5pt;
+  color: var(--color-ink-soft);
+  border-top: 1px solid var(--color-line);
+  padding-top: var(--sp-2);
+}
+.on-dark .page-footer { color: var(--color-on-dark-soft); border-top-color: var(--color-line-dark); }
+.page-footer .pagenum::before { content: counter(page); }
+
+/* ---------- Section divider / chapter opener ---------- */
+.chapter-opener {
+  background: var(--color-bg);
+  color: var(--color-white);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--sp-10) var(--sp-9);
+  position: relative;
+  overflow: hidden;
+}
+.chapter-opener .chapter-num {
+  font-family: var(--font-display);
+  font-size: 110pt;
+  font-weight: 800;
+  color: var(--color-primary-dim);
+  opacity: 0.35;
+  position: absolute;
+  top: var(--sp-6);
+  right: var(--sp-8);
+  line-height: 1;
+}
+.chapter-opener .eyebrow { color: var(--color-accent); margin-bottom: var(--sp-3); }
+.chapter-opener h1 { color: var(--color-white); font-size: var(--fs-display); max-width: 80%; }
+.chapter-opener .lede { max-width: 65%; margin-top: var(--sp-4); }
+.chapter-opener .accent-bar { width: 64pt; height: 5pt; background: var(--color-accent); border-radius: var(--radius-pill); margin-bottom: var(--sp-4); }
+
+/* Sub-divider modifier: used for category dividers nested inside a chapter
+   (e.g. "Push Exercises" inside the Exercise Encyclopedia). Same component,
+   smaller scale, centered — defined once instead of repeated inline styles. */
+.chapter-opener.sub { padding: var(--sp-8); }
+.chapter-opener.sub h1 { font-size: 38pt; }
+
+/* ---------- Margin utility scale ----------
+   A small set of consistent spacing utilities so templates don't need
+   ad-hoc inline `style="margin-top:Npt"` values scattered throughout. */
+.mt-2 { margin-top: var(--sp-2); }
+.mt-3 { margin-top: var(--sp-3); }
+.mt-4 { margin-top: var(--sp-4); }
+.mt-5 { margin-top: var(--sp-5); }
+.mt-6 { margin-top: var(--sp-6); }
+.mt-7 { margin-top: var(--sp-7); }
+.mb-2 { margin-bottom: var(--sp-2); }
+.mb-3 { margin-bottom: var(--sp-3); }
+.mb-4 { margin-bottom: var(--sp-4); }
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  padding: var(--sp-5);
+  box-shadow: var(--shadow-card);
+}
+.on-dark .card { background: var(--color-bg-raised); border-color: var(--color-line-dark); }
+.on-dark .card h3, .on-dark .card h4 { color: var(--color-white); }
+
+.card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--sp-4); }
+.card-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.card-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+.stat-card { text-align: center; padding: var(--sp-4); }
+.stat-card .stat-value { font-family: var(--font-display); font-size: var(--fs-h2); font-weight: 800; color: var(--color-primary); display: block; }
+.stat-card .stat-label { font-size: var(--fs-caption); text-transform: uppercase; letter-spacing: var(--ls-eyebrow); color: var(--color-ink-soft); }
+
+/* ---------- Callouts: tip / warning / danger / science ---------- */
+.callout {
+  border-radius: var(--radius-md);
+  padding: var(--sp-3) var(--sp-4);
+  margin: var(--sp-3) 0;
+  border-left: 4pt solid var(--color-primary);
+  background: #EEF3FF;
+}
+.callout .callout-label {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-caption);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-eyebrow);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-1);
+}
+.callout.tip { border-color: var(--color-emerald); background: #EAFBF3; }
+.callout.tip .callout-label { color: #0B815A; }
+.callout.warning { border-color: var(--color-warning); background: #FFFBEA; }
+.callout.warning .callout-label { color: #92650B; }
+.callout.danger { border-color: var(--color-danger); background: #FEEEEE; }
+.callout.danger .callout-label { color: #B42323; }
+.callout.info { border-color: var(--color-primary); background: #EEF3FF; }
+.callout.info .callout-label { color: var(--color-primary-dim); }
+
+/* ---------- Chips / tags ---------- */
+.chip-row { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: 4pt 0; }
+.chip {
+  display: inline-flex; align-items: center; gap: 4pt;
+  font-size: var(--fs-caption); font-weight: 600;
+  padding: 3pt 10pt; border-radius: var(--radius-pill);
+  background: #EEF3FF; color: var(--color-primary-dim);
+  border: 1px solid #D7E3FF;
+}
+.chip.accent { background: #FFF1E6; color: #B5540A; border-color: #FFDDBB; }
+.chip.emerald { background: #E7FAF1; color: #0B815A; border-color: #C6F1DE; }
+.chip.warning { background: #FFF9E0; color: #92650B; border-color: #FCEDB0; }
+.chip.danger { background: #FDEAEA; color: #B42323; border-color: #F8CFCF; }
+.chip.slate { background: #F1F5F9; color: var(--color-ink-soft); border-color: var(--color-line); }
+
+.difficulty-dots { display: inline-flex; gap: 3pt; vertical-align: middle; }
+.difficulty-dots span { width: 7pt; height: 7pt; border-radius: 50%; background: var(--color-line); display: inline-block; }
+.difficulty-dots span.filled { background: var(--color-accent); }
+
+/* ---------- Illustration placeholder ---------- */
+.illustration-frame {
+  background: linear-gradient(135deg, #101B34 0%, #16213E 100%);
+  border-radius: var(--radius-lg);
+  color: var(--color-on-dark-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--sp-5);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #33456E;
+  min-height: 140pt;
+}
+.illustration-frame img { max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; }
+.illustration-frame .frame-icon { font-size: 26pt; margin-bottom: var(--sp-2); color: var(--color-accent); }
+.illustration-frame .frame-label { font-family: var(--font-heading); font-weight: 700; letter-spacing: var(--ls-eyebrow); text-transform: uppercase; font-size: var(--fs-caption); color: var(--color-white); }
+.illustration-frame .frame-prompt { font-size: 8.5pt; line-height: var(--lh-normal); margin-top: var(--sp-3); color: var(--color-on-dark-soft); text-align: left; }
+.illustration-frame.hero { aspect-ratio: 16 / 9; min-height: 150pt; }
+.illustration-frame.portrait { aspect-ratio: 3 / 4; min-height: 140pt; }
+.illustration-frame.square { aspect-ratio: 1 / 1; min-height: 150pt; }
+
+/* ---------- QR placeholder ---------- */
+.qr-block { display: flex; align-items: center; gap: var(--sp-3); }
+.qr-placeholder {
+  width: 62pt; height: 62pt; flex-shrink: 0;
+  background-image:
+    linear-gradient(90deg, #0F172A 50%, transparent 50%),
+    linear-gradient(90deg, #0F172A 50%, transparent 50%),
+    linear-gradient(#0F172A 50%, transparent 50%),
+    linear-gradient(#0F172A 50%, transparent 50%);
+  background-size: 8pt 8pt, 8pt 8pt, 8pt 8pt, 8pt 8pt;
+  background-position: 0 0, 0 100%, 0 0, 100% 0;
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  background-color: #fff;
+  border: 2pt solid var(--color-ink);
+  border-radius: 4pt;
+  position: relative;
+}
+.qr-placeholder::after {
+  content: "QR";
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-heading); font-weight: 800; font-size: 9pt;
+  background: rgba(255,255,255,0.85); color: var(--color-ink);
+}
+.qr-meta { font-size: var(--fs-caption); color: var(--color-ink-soft); }
+.qr-meta .qr-url { font-family: var(--font-mono); color: var(--color-primary); word-break: break-all; }
+.qr-block img.qr-image { width: 62pt; height: 62pt; flex-shrink: 0; border: 2pt solid var(--color-ink); border-radius: 4pt; }
+
+/* ---------- Exercise page layout ---------- */
+.exercise-page-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: var(--sp-5);
+  align-items: start;
+}
+.exercise-title-row { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: var(--sp-2); }
+.exercise-title-row h2 { margin-bottom: 0; }
+.exercise-meta-strip { display: flex; gap: var(--sp-5); margin: var(--sp-3) 0 var(--sp-4); font-size: var(--fs-caption); color: var(--color-ink-soft); }
+.exercise-meta-strip .meta-item strong { display: block; color: var(--color-ink); font-size: var(--fs-small); }
+
+.step-list { list-style: none; padding: 0; margin: 0; counter-reset: step; }
+.step-list li { counter-increment: step; padding-left: 26pt; position: relative; margin-bottom: var(--sp-2); }
+.step-list li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 0;
+  width: 18pt; height: 18pt; border-radius: 50%;
+  background: var(--color-primary); color: #fff;
+  font-family: var(--font-heading); font-weight: 700; font-size: 9pt;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.mini-table th { font-size: var(--fs-caption); text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-ink-soft); border-bottom: 1px solid var(--color-line); }
+.mini-table td { border-bottom: 1px solid var(--color-line); font-size: var(--fs-small); }
+
+/* Compact spec grid: replaces a cramped 4-column table for Tempo/Sets/Reps/Rest
+   with a 2x2 label+value grid, giving each value roughly double the width
+   before it needs to wrap — a layout fix, not a font-size change. */
+.spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6pt 16pt; margin: var(--sp-2) 0; }
+.spec-item { border-bottom: 1px solid var(--color-line); padding-bottom: 4pt; }
+.spec-item .spec-label { font-size: var(--fs-caption); text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-ink-soft); display: block; }
+.spec-item .spec-value { font-size: var(--fs-small); color: var(--color-ink); }
+.spec-note { font-size: 8.5pt; color: var(--color-ink-soft); font-style: italic; margin-top: -4pt; margin-bottom: var(--sp-2); }
+
+/* ---------- Program / tracker tables ---------- */
+.program-table, .tracker-table { font-size: var(--fs-small); }
+.program-table th, .tracker-table th {
+  background: var(--color-bg); color: #fff;
+  font-family: var(--font-heading); font-size: 8.5pt;
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.program-table tr:nth-child(even) td, .tracker-table tr:nth-child(even) td { background: #F8FAFC; }
+.program-table td, .tracker-table td { border-bottom: 1px solid var(--color-line); }
+.tracker-table td.blank { height: 20pt; }
+.tracker-table.wide th, .tracker-table.wide td { padding: 5pt 6pt; font-size: 8pt; text-align: center; }
+.tracker-table.wide th:first-child, .tracker-table.wide td:first-child { text-align: left; }
+.tracker-table.wide td.blank { height: 22pt; }
+.tracker-table td.checkbox-cell::after {
+  content: "";
+  display: inline-block;
+  width: 9pt; height: 9pt;
+  border: 1.5pt solid var(--color-ink-soft);
+  border-radius: 2pt;
+}
+
+.week-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26pt; height: 26pt; border-radius: 50%;
+  background: var(--color-primary); color: #fff;
+  font-family: var(--font-heading); font-weight: 800; font-size: 10pt;
+}
+.week-badge.deload { background: var(--color-warning); color: #4A3300; }
+
+/* ---------- TOC ---------- */
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li {
+  display: flex; align-items: baseline; gap: var(--sp-2);
+  padding: 7pt 0; border-bottom: 1px solid var(--color-line-dark);
+  font-family: var(--font-heading); color: var(--color-white);
+}
+.toc-list .toc-num { color: var(--color-accent); font-weight: 700; width: 22pt; flex-shrink: 0; }
+.toc-list .toc-title { flex: 1; }
+.toc-list .toc-page { color: var(--color-on-dark-soft); font-family: var(--font-mono); }
+.toc-section-label { color: var(--color-accent); font-size: var(--fs-caption); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; margin: var(--sp-5) 0 var(--sp-1); }
+
+/* ---------- Utility ---------- */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.gap-2 { gap: var(--sp-2); }
+.gap-4 { gap: var(--sp-4); }
+.mt-0 { margin-top: 0; }
+.mb-0 { margin-bottom: 0; }
+.text-center { text-align: center; }
+.w-half { width: 50%; }

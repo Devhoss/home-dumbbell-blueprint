@@ -1,0 +1,19 @@
+{% import '_macros.html' as m %}
+<div class="page standard" id="photos-week-{{ wk }}" data-bookmark data-bookmark-label="Week {{ wk }}" data-bookmark-level="2">
+  <div class="page-content">
+    {{ m.page_header('Reference & Tracking', 22) }}
+    <h3>Week {{ wk }} Progress Photos</h3>
+    <p class="lede" style="font-size:var(--fs-small);">Same lighting, same clothing, same pose as last time.</p>
+    <div class="card-grid cols-3">
+      {{ m.blank_illustration('square', 'Front') }}
+      {{ m.blank_illustration('square', 'Side') }}
+      {{ m.blank_illustration('square', 'Back') }}
+    </div>
+    <div class="card mt-4" style="min-height:50pt;">
+      <h4 class="mb-0">Notes</h4>
+      <div class="divider" style="margin:8pt 0;"></div>
+      <div class="divider" style="margin:8pt 0;"></div>
+    </div>
+    {{ m.page_footer('Week ' + wk|string + ' Progress Photos') }}
+  </div>
+</div>

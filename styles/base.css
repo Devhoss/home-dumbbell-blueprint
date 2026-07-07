@@ -1,0 +1,66 @@
+/* ==========================================================================
+   BASE — resets + raw element typography
+   ========================================================================== */
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+  color: var(--color-ink);
+  background: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 700; margin: 0 0 var(--sp-2); color: var(--color-ink); letter-spacing: var(--ls-tight); }
+h1 { font-size: var(--fs-h1); line-height: var(--lh-tight); }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-tight); }
+h3 { font-size: var(--fs-h3); line-height: var(--lh-snug); }
+h4 { font-size: var(--fs-h4); line-height: var(--lh-snug); }
+
+p { margin: 0 0 var(--sp-2); }
+a { color: var(--color-primary); text-decoration: none; }
+ul, ol { margin: 0 0 var(--sp-3); padding-left: 1.1em; }
+li { margin-bottom: var(--sp-1); }
+strong { font-weight: 700; }
+small { font-size: var(--fs-small); }
+
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: var(--sp-2) var(--sp-3); }
+
+.eyebrow {
+  font-family: var(--font-heading);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+.eyebrow.on-dark { color: var(--color-accent); }
+.eyebrow.emerald { color: var(--color-emerald); }
+
+.lede {
+  font-size: var(--fs-body-lg);
+  color: var(--color-ink-soft);
+  line-height: var(--lh-loose);
+}
+
+.on-dark { background: var(--color-bg); color: var(--color-on-dark); }
+.on-dark h1, .on-dark h2, .on-dark h3, .on-dark h4 { color: var(--color-white); }
+.on-dark .lede { color: var(--color-on-dark-soft); }
+
+.text-primary { color: var(--color-primary); }
+.text-accent  { color: var(--color-accent); }
+.text-emerald { color: var(--color-emerald); }
+.text-warning { color: var(--color-warning); }
+.text-danger  { color: var(--color-danger); }
+
+.divider {
+  height: 1px;
+  background: var(--color-line);
+  border: none;
+  margin: var(--sp-5) 0;
+}
+.on-dark .divider { background: var(--color-line-dark); }

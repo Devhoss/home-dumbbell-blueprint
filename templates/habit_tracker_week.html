@@ -1,0 +1,21 @@
+{% import '_macros.html' as m %}
+<div class="page standard" id="habit-tracker-week-{{ w.week }}" data-bookmark data-bookmark-label="Week {{ w.week }}" data-bookmark-level="2">
+  <div class="page-content">
+    {{ m.page_header('Reference & Tracking', 20) }}
+    <div class="flex" style="justify-content:space-between; align-items:baseline;">
+      <h3 class="mb-0">Week {{ w.week }} Habit Tracker</h3>
+      <span class="week-badge {{ 'deload' if w.deload else '' }}">{{ w.week }}</span>
+    </div>
+    <p class="lede" style="font-size:var(--fs-small);">Mark each day you hit your target. A filled row is a good week, not a perfect one — aim for 5-6 out of 7.</p>
+    <table class="tracker-table">
+      <tr><th>Habit</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th><th>S</th></tr>
+      {% for habit in ['Workout', 'Protein', 'Water', 'Sleep', 'Steps', 'Stretching', 'Recovery'] %}
+      <tr>
+        <td>{{ habit }}</td>
+        <td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td>
+      </tr>
+      {% endfor %}
+    </table>
+    {{ m.page_footer('Week ' + w.week|string + ' Habit Tracker') }}
+  </div>
+</div>

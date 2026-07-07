@@ -1,0 +1,74 @@
+/* ==========================================================================
+   PRINT — @page geometry, pagination, PDF bookmarks
+   Two page targets are built from this same file by swapping --page-size
+   at build time: A4 (210x297mm) and US Letter (216x279mm).
+   ========================================================================== */
+
+@page {
+  size: A4;
+  margin: var(--page-margin-top) var(--page-margin-side) var(--page-margin-bottom) var(--page-margin-side);
+  background: var(--color-white);
+}
+
+@page :first {
+  margin: 0;
+}
+
+/* Letter variant — applied by adding class "format-letter" to <html> at build time */
+html.format-letter { }
+html.format-letter { }
+@media print {
+  html.format-letter { }
+}
+
+.page {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* PRINT-ONLY overflow fix: the 30pt (40px) side inset on .page is sized for
+   comfortable on-screen browser preview, but stacked on top of the @page
+   print margins it was making the usable column too narrow, pushing some
+   text-heavy exercise pages onto a second sheet. Browsers previewing the
+   raw HTML use `screen` media and keep the full 30pt inset; WeasyPrint
+   (and anyone printing from a browser) uses `print` media and gets this
+   tighter, still-comfortable inset instead. This only affects pagination,
+   never the on-screen design. */
+@media print {
+  .page { padding: 0 8pt; }
+}
+
+/* Force each .page block to start on a fresh sheet, and avoid splitting
+   cards/tables/exercise blocks mid-page wherever avoidable. */
+.page { break-after: page; }
+.no-break, .card, .exercise-page-grid, .callout, table tr { break-inside: avoid; }
+h1, h2, h3, h4 { break-after: avoid; }
+
+/* Bookmarks for PDF outline / clickable table of contents */
+.page[data-bookmark] { bookmark-label: attr(data-bookmark-label); bookmark-level: attr(data-bookmark-level integer); }
+.page[data-bookmark-level="1"] { bookmark-level: 1; }
+.page[data-bookmark-level="2"] { bookmark-level: 2; }
+
+/* Cover page bleeds full-page, no header/footer chrome */
+.page.cover, .page.chapter-divider {
+  padding: 0;
+}
+.page.cover .page-content, .page.chapter-divider .page-content {
+  padding: 0;
+  height: 100%;
+}
+
+/* Standard content page padding (header/hero/body/footer live inside this) */
+.page.standard .page-content {
+  padding: var(--sp-2) 0 var(--sp-8);
+  min-height: 100%;
+  position: relative;
+}
+
+a { text-decoration: none; }
+a.toc-link, a.inline-link { color: var(--color-primary); }
+
+/* Light/Dark mode toggle classes — applied at build time to produce two
+   parallel export variants sharing identical markup. */
+.mode-dark .page.standard { background: var(--color-bg); }
+.mode-dark .page.standard .page-content { color: var(--color-on-dark); }

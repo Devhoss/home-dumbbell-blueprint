@@ -1,0 +1,97 @@
+{% import '_macros.html' as m %}
+<div class="page standard" id="exercise-{{ ex.id }}" data-bookmark data-bookmark-label="{{ ex.name }}" data-bookmark-level="2">
+  <div class="page-content">
+    {{ m.page_header('Exercise Encyclopedia — ' + ex.category, 18) }}
+
+    <div class="exercise-title-row">
+      <div>
+        <div class="eyebrow">{{ ex.category }} &middot; Exercise Encyclopedia</div>
+        <h2>{{ ex.name }}</h2>
+      </div>
+      <div class="text-center">
+        {{ m.difficulty_dots(ex.difficulty) }}
+        <div style="font-size:8.5pt;color:var(--color-ink-soft);">Difficulty</div>
+      </div>
+    </div>
+
+    <div class="chip-row">
+      {% for musc in ex.muscles_primary %}{{ m.chip(musc, 'accent') }}{% endfor %}
+      {% for musc in ex.muscles_secondary %}{{ m.chip(musc, 'slate') }}{% endfor %}
+      {% for eq in ex.equipment %}{{ m.chip(eq, 'emerald') }}{% endfor %}
+    </div>
+
+    <div class="exercise-page-grid">
+      <div>
+        <h4>Setup</h4>
+        <p>{{ ex.setup }}</p>
+
+        <h4>Execution</h4>
+        <ol class="step-list">
+          {% for step in ex.execution %}<li>{{ step }}</li>{% endfor %}
+        </ol>
+
+        <h4>Breathing</h4>
+        <p>{{ ex.breathing }}</p>
+
+        <div class="spec-grid">
+          <div class="spec-item"><span class="spec-label">Tempo</span><span class="spec-value">{{ ex.tempo }}</span></div>
+          <div class="spec-item"><span class="spec-label">Sets</span><span class="spec-value">{{ ex.sets }}</span></div>
+          <div class="spec-item"><span class="spec-label">Reps</span><span class="spec-value">{{ ex.reps }}</span></div>
+          <div class="spec-item"><span class="spec-label">Rest</span><span class="spec-value">{{ ex.rest }}</span></div>
+        </div>
+        {% if ex.tempo_note %}<div class="spec-note">Tempo: {{ ex.tempo_note }}</div>{% endif %}
+        {% if ex.reps_note %}<div class="spec-note">Reps: {{ ex.reps_note }}</div>{% endif %}
+      </div>
+
+      <div>
+        {{ m.exercise_illustration(ex, up) }}
+        <div class="mt-3">
+          {{ m.exercise_qr(ex, up) }}
+        </div>
+      </div>
+    </div>
+
+    <p style="font-size:8.5pt; color:var(--color-ink-soft); text-align:right;">Common mistakes, pro tips, progressions &amp; safety &rarr; next page</p>
+
+    {{ m.page_footer(ex.name) }}
+  </div>
+</div>
+
+<div class="page standard">
+  <div class="page-content">
+    {{ m.page_header('Exercise Encyclopedia — ' + ex.category, 18) }}
+    <div class="eyebrow">{{ ex.category }} &middot; Exercise Encyclopedia</div>
+    <h3 class="mb-2">{{ ex.name }} — Coaching Notes</h3>
+
+    <div class="card-grid">
+      <div class="card">
+        <h4 class="text-danger">Common Mistakes</h4>
+        <ul>{% for mi in ex.mistakes %}<li>{{ mi }}</li>{% endfor %}</ul>
+      </div>
+      <div class="card">
+        <h4 class="text-emerald">Pro Tips</h4>
+        <ul>{% for tp in ex.pro_tips %}<li>{{ tp }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+
+    <div class="card-grid mt-2">
+      <div class="card">
+        <h4>Progressions</h4>
+        <ul>{% for p in ex.progressions %}<li>{{ p }}</li>{% endfor %}</ul>
+      </div>
+      <div class="card">
+        <h4>Regressions</h4>
+        <ul>{% for r in ex.regressions %}<li>{{ r }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+
+    {{ m.callout('warning', 'Safety', ex.safety) }}
+
+    <div class="card mt-2" style="min-height:30pt;">
+      <h4 class="mb-0">Notes</h4>
+      <div class="divider" style="margin:5pt 0;"></div>
+    </div>
+
+    {{ m.exercise_footer(ex) }}
+  </div>
+</div>

@@ -1,0 +1,76 @@
+/* ==========================================================================
+   THE HOME DUMBBELL BLUEPRINT — DESIGN TOKENS
+   Single source of truth for color, type, spacing, radii, shadows.
+   Every other stylesheet reads from these variables only.
+   ========================================================================== */
+
+:root {
+  /* ---- Color palette ---- */
+  --color-bg:        #0F172A; /* Slate 900 — dark theme background */
+  --color-bg-raised:  #16213E; /* slightly lighter panel on dark bg */
+  --color-primary:   #2563EB; /* Blue 600 — primary brand */
+  --color-primary-dim: #1D4ED8;
+  --color-accent:    #F97316; /* Orange 500 — energy accent */
+  --color-emerald:   #10B981; /* success / progress */
+  --color-warning:   #FACC15; /* caution */
+  --color-danger:    #EF4444; /* safety / stop */
+  --color-white:     #FFFFFF;
+  --color-card:      #FFFFFF;
+  --color-ink:       #0F172A; /* body text on white cards */
+  --color-ink-soft:  #475569; /* secondary text on white cards */
+  --color-line:      #E2E8F0; /* hairline border on white cards */
+  --color-line-dark: #24304D; /* hairline border on dark bg */
+  --color-on-dark:   #F1F5F9; /* body text on dark bg */
+  --color-on-dark-soft: #94A3B8;
+
+  /* ---- Typography families ---- */
+  --font-display: "Montserrat", "Poppins", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Poppins", "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --font-body:    "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-mono:    "Inter", monospace;
+
+  /* ---- Type scale (major third, 1.25) anchored at 16px body ---- */
+  --fs-caption:   9.5pt;
+  --fs-small:     10.5pt;
+  --fs-body:      11.5pt;
+  --fs-body-lg:   13pt;
+  --fs-h4:        15pt;
+  --fs-h3:        19pt;
+  --fs-h2:        25pt;
+  --fs-h1:        34pt;
+  --fs-display:   46pt;
+  --fs-cover:     64pt;
+
+  --lh-tight:  1.15;
+  --lh-snug:   1.3;
+  --lh-normal: 1.55;
+  --lh-loose:  1.75;
+
+  --ls-eyebrow: 0.14em;
+  --ls-tight: -0.01em;
+
+  /* ---- Spacing scale (pt, 4pt base grid) ---- */
+  --sp-1: 4pt;
+  --sp-2: 8pt;
+  --sp-3: 12pt;
+  --sp-4: 16pt;
+  --sp-5: 20pt;
+  --sp-6: 24pt;
+  --sp-7: 32pt;
+  --sp-8: 40pt;
+  --sp-9: 56pt;
+  --sp-10: 72pt;
+
+  /* ---- Radii & elevation ---- */
+  --radius-sm: 6pt;
+  --radius-md: 12pt;
+  --radius-lg: 20pt;
+  --radius-pill: 999pt;
+  --shadow-card: 0 6pt 20pt rgba(15, 23, 42, 0.10);
+  --shadow-card-lg: 0 12pt 32pt rgba(15, 23, 42, 0.16);
+
+  /* ---- Page geometry (overridden per-format in print.css) ---- */
+  --page-margin-top: 22mm;
+  --page-margin-bottom: 20mm;
+  --page-margin-side: 18mm;
+}

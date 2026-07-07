@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+{% import '_macros.html' as m %}
+<html class="{{ 'format-letter' if format == 'letter' else '' }} {{ 'mode-dark' if mode == 'dark' else '' }}" lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Home Dumbbell Blueprint</title>
+<style>
+{{ tokens_css }}
+{{ base_css }}
+{{ components_css }}
+{{ print_css }}
+{% if format == 'letter' %}
+@page { size: Letter; }
+{% endif %}
+</style>
+</head>
+<body>
+
+<!-- ============================== COVER ============================== -->
+<div class="page cover">
+  <div class="page-content" style="background: radial-gradient(circle at 30% 20%, #16213E 0%, #0F172A 60%); height:100%; color:#fff; display:flex; flex-direction:column; justify-content:space-between; padding:48pt;">
+    <div class="flex" style="justify-content:space-between; align-items:center;">
+      <span class="eyebrow on-dark">PERSONAL EDITION</span>
+      <span class="eyebrow on-dark">2-DUMBBELL SYSTEM</span>
+    </div>
+    <div>
+      <div class="accent-bar"></div>
+      <div class="eyebrow on-dark" style="margin-bottom:10pt;">A COMPLETE 12-WEEK PUSH &middot; PULL &middot; LEGS TRAINING MANUAL</div>
+      <h1 style="font-size:var(--fs-cover); color:#fff; line-height:0.98; max-width:90%;">THE HOME<br>DUMBBELL<br>BLUEPRINT</h1>
+      <p class="lede" style="max-width:80%; margin-top:16pt;">Full-body strength and muscle growth, built entirely around two fixed 5kg dumbbells, your bodyweight, a floor, and a wall.</p>
+    </div>
+    <div class="flex" style="justify-content:space-between; align-items:flex-end;">
+      <div>
+        <div style="font-family:var(--font-heading); font-weight:700; font-size:12pt;">Hoss</div>
+        <div class="eyebrow on-dark" style="color:var(--color-on-dark-soft);">Author &amp; Program Designer</div>
+      </div>
+      {{ m.blank_illustration('square') }}
+    </div>
+  </div>
+</div>
+
+<!-- ============================== COPYRIGHT / EDITION ============================== -->
+<div class="page standard">
+  <div class="page-content" style="padding-top:120pt;">
+    <h4>Edition Notes</h4>
+    <p class="lede">Personal Edition &middot; First printing. Written, illustrated, and typeset as a complete home-training reference for a fixed two-dumbbell (2 &times; 5kg) setup.</p>
+    <hr class="divider">
+    <p><strong>Equipment assumed throughout this book:</strong> two 5kg dumbbells, an open floor space roughly 2m &times; 2m, a wall, and one sturdy chair or low bed edge for elevated-foot variations. No bench, rack, bar, bands, or bar-mounted equipment is used or required anywhere in this program.</p>
+    <p><strong>Medical disclaimer:</strong> This handbook is an educational and training resource, not medical advice. Consult a physician before beginning any new exercise program, particularly if you are pregnant, recovering from injury, or managing a pre-existing health condition.</p>
+    <p style="margin-top:40pt; font-size:var(--fs-caption); color:var(--color-ink-soft);">homedumbbellblueprint.com &middot; Design system v1.0</p>
+  </div>
+</div>
+
+<!-- ============================== TABLE OF CONTENTS ============================== -->
+<div class="page standard on-dark" id="table-of-contents" data-bookmark data-bookmark-label="Table of Contents" data-bookmark-level="1">
+  <div class="page-content" style="padding-top:40pt;">
+    <div class="eyebrow on-dark">CONTENTS</div>
+    <h1 style="color:#fff;">Table of Contents</h1>
+    <div class="card-grid" style="margin-top:24pt; background:transparent; box-shadow:none;">
+      <div>
+        <div class="toc-section-label">Getting Started</div>
+        <ul class="toc-list">
+          <li><a href="#welcome" style="display:flex; align-items:baseline; gap:var(--sp-2); width:100%; color:inherit; text-decoration:none;"><span class="toc-num">01</span><span class="toc-title">Welcome</span><span class="toc-page">{{ toc_pages.get('Welcome', '—') }}</span></a></li>
+          <li><a href="#blueprint-principles" style="display:flex; align-items:baseline; gap:var(--sp-2); width:100%; color:inherit; text-decoration:none;"><span class="toc-num">02</span><span class="toc-title">Blueprint Principles</span><span class="toc-page">{{ toc_pages.get('Blueprint Principles', '—') }}</span></a></li>
+          <li><a href="#how-to-use-this-book" style="display:flex; align-items:baseline; gap:var(--sp-2); width:100%; color:inherit; text-decoration:none;"><span class="toc-num">03</span><span class="toc-title">How to Use This Book</span><span class="toc-page">{{ toc_pages.get('How to Use This Book', '—') }}</span></a></li>
+          <li><a href="#equipment" style="display:flex; align-items:baseline; gap:var(--sp-2); width:100%; color:inherit; text-decoration:none;"><span class="toc-num">04</span><span class="toc-title">Equipment</span><span class="toc-page">{{ toc_pages.get('Equipment', '—') }}</span></a></li>
+        </ul>
+        <div class="toc-section-label">Prepare the Body</div>
+        <ul class="toc-list">
+          <li><a href="#warm-up" style="display:flex; align-items:baseline; gap:var(--sp-2); width:100%; color:inherit; text-decoration:none;"><span class="toc-num">05</span><span class="toc-title">Warm-Up</span><span class="toc-page">{{ toc_pages.get('Warm-Up', '—') }}</span></a></li>
+          <li><a href="#mobility" style="display:flex; align-items:baseline; gap:var(--sp-2); width:100%; color:inherit; text-decoration:none;"><span class="toc-num">06</span><span class="toc-title">Mobility</span><span class="toc-page">{{ toc_pages.get('Mobility', '—') }}</span></a></li>
+        </ul>
+        <div class="toc-section-label">The Science</div>
+        <ul class="toc-list">
+          <li><a href="#science-of-muscle-growth" style="display:flex; align-items:baseline; gap:var(--sp-2); width:100%; color:inherit; text-decoration:none;"><span class="toc-num">07</span><span class="toc-title">Science of Muscle Growth</span><span class="toc-page">{{ toc_pages.get('Science of Muscle Growth', '—') }}</span></a></li>
+          <li><a href="#progressive-overload" style="display:flex; align-items:baseline; gap:var(--sp-2); width:100%; color:inherit; text-decoration:none;"><span class="toc-num">08</span><span class="toc-title">Progressive Overload Without Added Weight</span><span class="toc-page">{{ toc_pages.get('Progressive Overload', '—') }}</span></a></li>
+          <li><a href="#nutrition" style="display:flex; align-items:baseline; gap:var(--sp-2); width:100%; color:inherit; text-decoration:none;"><span class="toc-num">09</span><span class="toc-title">Nutrition</span><span class="toc-page">{{ toc_pages.get('Nutrition', '—') }}</span></a></li>
+          <li><a href="#recovery" style="display:flex; align-items:baseline; gap:var(--sp-2); width:100%; color:inherit; text-decoration:none;"><span class="toc-num">10</span><span class="toc-title">Recovery</span><span class="toc-page">{{ toc_pages.get('Recovery', '—') }}</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="toc-section-label">The Program</div>
+        <ul class="toc-list">
+          <li><a href="#weekly-schedule" style="display:flex; align-items:baseline; gap:var(--sp-2); width:100%; color:inherit; text-decoration:none;"><span class="toc-num">11</span><span class="toc-title">Weekly Schedule</span><span class="toc-page">{{ toc_pages.get('Weekly Schedule', '—') }}</span></a></li>
+          <li><a href="#the-12-week-program" style="display:flex; align-items:baseline; gap:var(--sp-2); width:100%; color:inherit; text-decoration:none;"><span class="toc-num">12</span><span class="toc-title">The 12-Week Program</span><span class="toc-page">{{ toc_pages.get('The 12-Week Program', '—') }}</span></a></li>
+          <li><a href="#push-chapter" style="display:flex; align-items:baseline; gap:var(--sp-2); width:100%; color:inherit; text-decoration:none;"><span class="toc-num">13</span><span class="toc-title">Push Chapter</span><span class="toc-page">{{ toc_pages.get('Push Chapter', '—') }}</span></a></li>
+          <li><a href="#pull-chapter" style="display:flex; align-items:baseline; gap:var(--sp-2); width:100%; color:inherit; text-decoration:none;"><span class="toc-num">14</span><span class="toc-title">Pull Chapter</span><span class="toc-page">{{ toc_pages.get('Pull Chapter', '—') }}</span></a></li>
+          <li><a href="#leg-chapter" style="display:flex; align-items:baseline; gap:var(--sp-2); width:100%; color:inherit; text-decoration:none;"><span class="toc-num">15</span><span class="toc-title">Leg Chapter</span><span class="toc-page">{{ toc_pages.get('Leg Chapter', '—') }}</span></a></li>
+          <li><a href="#core-chapter" style="display:flex; align-items:baseline; gap:var(--sp-2); width:100%; color:inherit; text-decoration:none;"><span class="toc-num">16</span><span class="toc-title">Core Chapter</span><span class="toc-page">{{ toc_pages.get('Core Chapter', '—') }}</span></a></li>
+          <li><a href="#stretching" style="display:flex; align-items:baseline; gap:var(--sp-2); width:100%; color:inherit; text-decoration:none;"><span class="toc-num">17</span><span class="toc-title">Stretching</span><span class="toc-page">{{ toc_pages.get('Stretching', '—') }}</span></a></li>
+        </ul>
+        <div class="toc-section-label">Reference &amp; Tracking</div>
+        <ul class="toc-list">
+          <li><a href="#exercise-encyclopedia" style="display:flex; align-items:baseline; gap:var(--sp-2); width:100%; color:inherit; text-decoration:none;"><span class="toc-num">18</span><span class="toc-title">Exercise Encyclopedia</span><span class="toc-page">{{ toc_pages.get('Exercise Encyclopedia', '—') }}</span></a></li>
+          <li><a href="#workout-logs" style="display:flex; align-items:baseline; gap:var(--sp-2); width:100%; color:inherit; text-decoration:none;"><span class="toc-num">19</span><span class="toc-title">Workout Logs</span><span class="toc-page">{{ toc_pages.get('Workout Logs', '—') }}</span></a></li>
+          <li><a href="#progress-tracker" style="display:flex; align-items:baseline; gap:var(--sp-2); width:100%; color:inherit; text-decoration:none;"><span class="toc-num">20</span><span class="toc-title">Progress Tracker</span><span class="toc-page">{{ toc_pages.get('Progress Tracker', '—') }}</span></a></li>
+          <li><a href="#body-measurements" style="display:flex; align-items:baseline; gap:var(--sp-2); width:100%; color:inherit; text-decoration:none;"><span class="toc-num">21</span><span class="toc-title">Body Measurements</span><span class="toc-page">{{ toc_pages.get('Body Measurements', '—') }}</span></a></li>
+          <li><a href="#progress-photos" style="display:flex; align-items:baseline; gap:var(--sp-2); width:100%; color:inherit; text-decoration:none;"><span class="toc-num">22</span><span class="toc-title">Progress Photos</span><span class="toc-page">{{ toc_pages.get('Progress Photos', '—') }}</span></a></li>
+          <li><a href="#faqs" style="display:flex; align-items:baseline; gap:var(--sp-2); width:100%; color:inherit; text-decoration:none;"><span class="toc-num">23</span><span class="toc-title">FAQs</span><span class="toc-page">{{ toc_pages.get('FAQs', '—') }}</span></a></li>
+          <li><a href="#glossary" style="display:flex; align-items:baseline; gap:var(--sp-2); width:100%; color:inherit; text-decoration:none;"><span class="toc-num">24</span><span class="toc-title">Glossary</span><span class="toc-page">{{ toc_pages.get('Glossary', '—') }}</span></a></li>
+          <li><a href="#resources" style="display:flex; align-items:baseline; gap:var(--sp-2); width:100%; color:inherit; text-decoration:none;"><span class="toc-num">25</span><span class="toc-title">Resources</span><span class="toc-page">{{ toc_pages.get('Resources', '—') }}</span></a></li>
+          <li><a href="#final-notes" style="display:flex; align-items:baseline; gap:var(--sp-2); width:100%; color:inherit; text-decoration:none;"><span class="toc-num">26</span><span class="toc-title">Final Notes</span><span class="toc-page">{{ toc_pages.get('Final Notes', '—') }}</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== WELCOME ============================== -->
+<div class="page standard" id="welcome" data-bookmark data-bookmark-label="Welcome" data-bookmark-level="1">
+  <div class="page-content">
+    {{ m.page_header('Getting Started', 1) }}
+    <div class="eyebrow">01 &middot; Getting Started</div>
+    <h1>Welcome</h1>
+    <p class="lede">You picked up this book because you have two dumbbells, a floor, and a real goal. That is enough. It has always been enough.</p>
+    <p>Most training manuals are written for a fully equipped gym and then awkwardly trimmed down for home use. This one was designed the opposite way: every exercise, every week of progression, and every piece of coaching advice in this book assumes you own exactly two 5kg dumbbells and nothing else. There is no "if you have a bench" footnote. There is no assumption that a pull-up bar will magically appear in your living room. What you have is what the entire program is engineered around.</p>
+    <p>That constraint is not a compromise — it is a design decision. Fixed light dumbbells force you to get progressive overload right in ways a fully loaded gym never demands, because you cannot simply add another plate when a set gets easy. Instead you will learn to manipulate tempo, range of motion, rest periods, and single-limb loading — the same tools advanced coaches use with elite athletes to keep stimulating growth once the easy gains from adding weight run out. You are starting your training career with the tools most people don't discover for years.</p>
+    <div class="card-grid" style="margin-top:20pt;">
+      <div class="stat-card card"><span class="stat-value">12</span><span class="stat-label">Weeks</span></div>
+      <div class="stat-card card"><span class="stat-value">30</span><span class="stat-label">Exercises</span></div>
+      <div class="stat-card card"><span class="stat-value">2 &times; 5kg</span><span class="stat-label">Total Equipment</span></div>
+      <div class="stat-card card"><span class="stat-value">6</span><span class="stat-label">Sessions / Week</span></div>
+    </div>
+    {{ m.callout('info', 'Who this book is for', 'This program is built for anyone training at home with a fixed pair of light dumbbells — beginners building their first real habit, and returning trainees who no longer have access to a full gym but refuse to lose progress.') }}
+    {{ m.page_footer('Welcome') }}
+  </div>
+</div>
+
+<!-- ============================== BLUEPRINT PRINCIPLES ============================== -->
+<div class="page standard" id="blueprint-principles" data-bookmark data-bookmark-label="Blueprint Principles" data-bookmark-level="1">
+  <div class="page-content">
+    {{ m.page_header('Getting Started', 2) }}
+    <div class="eyebrow">02 &middot; Getting Started</div>
+    <h1>Blueprint Principles</h1>
+    <p class="lede">Five rules govern every session in this book. Learn them once, and the entire 12 weeks will make sense.</p>
+    <div class="card-grid" style="margin-top:16pt;">
+      <div class="card">
+        <h4 class="text-primary">1. Load is fixed. Difficulty is not.</h4>
+        <p>You will never add a heavier dumbbell in this program. You will add tempo, range, pauses, and unilateral loading instead. Every phase of the 12 weeks increases difficulty using these levers.</p>
+      </div>
+      <div class="card">
+        <h4 class="text-primary">2. Technique is the progression.</h4>
+        <p>A slower, fuller-range rep at 5kg recruits more muscle fiber than a fast, partial-range rep ever could. Chasing rep count over form is the single biggest mistake in fixed-load training.</p>
+      </div>
+      <div class="card">
+        <h4 class="text-primary">3. One limb at a time, often.</h4>
+        <p>Working one arm or one leg against 5kg is a fundamentally harder stimulus than working both against 5kg each. Unilateral variations are not "harder versions" of an exercise — they are the true progression path in this program.</p>
+      </div>
+      <div class="card">
+        <h4 class="text-primary">4. Recovery is programmed, not optional.</h4>
+        <p>Deload weeks appear on schedule at Week 4 and Week 8, whether you feel like you need them or not. Skipping them is the most common way trainees stall out around Week 6.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16pt;">
+      <h4 class="text-primary">5. Consistency beats intensity.</h4>
+      <p>Six imperfect sessions this week will always outperform one perfect session and five skipped ones. This book is built around a repeatable weekly rhythm specifically so that showing up becomes the easiest decision of your day.</p>
+    </div>
+    {{ m.page_footer('Blueprint Principles') }}
+  </div>
+</div>
+
+<!-- ============================== HOW TO USE THIS BOOK ============================== -->
+<div class="page standard" id="how-to-use-this-book" data-bookmark data-bookmark-label="How to Use This Book" data-bookmark-level="1">
+  <div class="page-content">
+    {{ m.page_header('Getting Started', 3) }}
+    <div class="eyebrow">03 &middot; Getting Started</div>
+    <h1>How to Use This Book</h1>
+    <p class="lede">This handbook is built to be used during your workout, not just read before it.</p>
+    <ol class="step-list">
+      <li><strong>Read Chapters 1-10 once, fully, before your first session.</strong> They take under an hour and explain everything the program assumes you know.</li>
+      <li><strong>Check the <a href="#weekly-schedule" class="inline-link">Weekly Schedule</a> (Chapter 11)</strong> to see which of the six templates — Push A, Pull A, Legs A, Push B, Pull B, or Legs B — you're training today.</li>
+      <li><strong>Open the <a href="#the-12-week-program" class="inline-link">12-Week Program</a> (Chapter 12)</strong> and find your current week to see today's sets, reps, tempo, and rest targets.</li>
+      <li><strong>Flip to the <a href="#exercise-encyclopedia" class="inline-link">Exercise Encyclopedia</a> (Chapter 18)</strong> for each exercise in your session. Every exercise has its own page with setup, execution, breathing, and safety cues, so you never have to guess.</li>
+      <li><strong>Log the session in the <a href="#workout-logs" class="inline-link">Workout Log</a> (Chapter 19)</strong> immediately after training, while the numbers are still fresh.</li>
+      <li><strong>Every 4 weeks, update your <a href="#progress-tracker" class="inline-link">Progress Tracker</a>, <a href="#body-measurements" class="inline-link">Body Measurements</a>, and <a href="#progress-photos" class="inline-link">Progress Photos</a> (Chapters 20-22)</strong> to see the trend, not just a single number.</li>
+    </ol>
+    {{ m.callout('tip', 'Printing tip', 'This book is designed to export at full resolution for both A4 and US Letter. Print the <a href="#workout-logs" class="inline-link">Workout Log</a> and <a href="#progress-tracker" class="inline-link">Progress Tracker</a> pages separately and keep them on a clipboard near your training space — you will use those pages every single day.') }}
+    {{ m.page_footer('How to Use This Book') }}
+  </div>
+</div>
+
+<!-- ============================== EQUIPMENT ============================== -->
+<div class="page standard" id="equipment" data-bookmark data-bookmark-label="Equipment" data-bookmark-level="1">
+  <div class="page-content">
+    {{ m.page_header('Getting Started', 4) }}
+    <div class="eyebrow">04 &middot; Getting Started</div>
+    <h1>Equipment</h1>
+    <p class="lede">The complete equipment list for this entire 12-week program. Nothing else is required, and nothing else is assumed anywhere in this book.</p>
+    <div class="card-grid cols-4" style="margin-top:16pt;">
+      <div class="card text-center">
+        <h4 class="mb-0">Two 5kg Dumbbells</h4>
+        <p style="font-size:var(--fs-small);">Fixed weight, the only external resistance used in the program.</p>
+      </div>
+      <div class="card text-center">
+        <h4 class="mb-0">Open Floor Space</h4>
+        <p style="font-size:var(--fs-small);">Roughly 2m &times; 2m, clear of furniture, ideally with a mat or towel.</p>
+      </div>
+      <div class="card text-center">
+        <h4 class="mb-0">A Wall</h4>
+        <p style="font-size:var(--fs-small);">Used for balance support and the Wall Sit.</p>
+      </div>
+      <div class="card text-center">
+        <h4 class="mb-0">A Sturdy Chair</h4>
+        <p style="font-size:var(--fs-small);">Used for elevated-foot and supported-row variations only. Must not slide or roll.</p>
+      </div>
+    </div>
+    {{ m.callout('danger', 'What this program deliberately avoids', 'No bench, adjustable bench, pull-up bar, resistance bands, kettlebells, barbells, squat rack, cable machine, dip station, suspension trainer, exercise ball, or step platform is used anywhere in this book. If you gain access to any of this equipment later, this program will still work — you simply won\'t need to wait for it to start.') }}
+    {{ m.page_footer('Equipment') }}
+  </div>
+</div>
+
+<!-- ============================== WARM-UP ============================== -->
+<div class="page standard" id="warm-up" data-bookmark data-bookmark-label="Warm-Up" data-bookmark-level="1">
+  <div class="page-content">
+    {{ m.page_header('Prepare the Body', 5) }}
+    <div class="eyebrow">05 &middot; Prepare the Body</div>
+    <h1>Warm-Up</h1>
+    <p class="lede">A 5-6 minute warm-up before every session, using bodyweight only, to raise tissue temperature and rehearse the day's movement patterns.</p>
+    <div class="card-grid" style="margin-top:16pt;">
+      <div class="card"><h4 class="mb-0">1. March or Step in Place</h4><p style="font-size:var(--fs-small);">60 seconds. Raise your heart rate gently before anything else.</p></div>
+      <div class="card"><h4 class="mb-0">2. Arm Circles</h4><p style="font-size:var(--fs-small);">10 forward, 10 backward per arm. Open up the shoulder joint.</p></div>
+      <div class="card"><h4 class="mb-0">3. Bodyweight Good Mornings</h4><p style="font-size:var(--fs-small);">10 reps. Rehearse the hip hinge you'll use in Romanian Deadlifts and Rows.</p></div>
+      <div class="card"><h4 class="mb-0">4. Bodyweight Squats</h4><p style="font-size:var(--fs-small);">10 reps. Rehearse the squat pattern before loading it with a dumbbell.</p></div>
+      <div class="card"><h4 class="mb-0">5. Push-up to Downward Dog</h4><p style="font-size:var(--fs-small);">8 reps. Warms the chest, shoulders, and posterior chain together.</p></div>
+      <div class="card"><h4 class="mb-0">6. Two Light Warm-up Sets</h4><p style="font-size:var(--fs-small);">Perform the first exercise of the day's session with 5kg for 8-10 easy reps before your working sets.</p></div>
+    </div>
+    {{ m.callout('tip', 'Why this matters at a fixed light load', 'Because 5kg is a light stimulus for large muscle groups, it is tempting to skip warming up entirely. Resist that — the warm-up protects joints and improves the quality of your first working set far more than it affects your energy for later sets.') }}
+    {{ m.page_footer('Warm-Up') }}
+  </div>
+</div>
+
+<!-- ============================== MOBILITY ============================== -->
+<div class="page standard" id="mobility" data-bookmark data-bookmark-label="Mobility" data-bookmark-level="1">
+  <div class="page-content">
+    {{ m.page_header('Prepare the Body', 6) }}
+    <div class="eyebrow">06 &middot; Prepare the Body</div>
+    <h1>Mobility</h1>
+    <p class="lede">Three mobility checkpoints that directly affect how well you can perform this program's core exercises. Spend 5 minutes on these on your Rest / Mobility day.</p>
+    <div class="card-grid" style="margin-top:16pt;">
+      <div class="card">
+        <h4>Ankle Mobility</h4>
+        <p>Poor ankle mobility is the most common reason heels lift during the Goblet Squat. Kneel in a half-lunge and drive your front knee forward over your toes without the heel lifting, 10 slow reps per side.</p>
+      </div>
+      <div class="card">
+        <h4>Hip Hinge Pattern</h4>
+        <p>The Romanian Deadlift and Bent-over Row both depend on a clean hip hinge. Practice the wall-hip-hinge drill: stand with your glutes lightly touching a wall, hinge back to touch it, then return to standing, 10 reps.</p>
+      </div>
+      <div class="card">
+        <h4>Shoulder Overhead Mobility</h4>
+        <p>Needed for a clean Standing Shoulder Press and Overhead Triceps Extension. Perform wall slides: back flat against a wall, arms bent at 90 degrees, slide them overhead while keeping contact with the wall, 10 reps.</p>
+      </div>
+      <div class="card">
+        <h4>Thoracic Rotation</h4>
+        <p>Supports the Arnold Press rotation and general pressing health. Kneel in a lunge, one hand on the floor, rotate the other arm up toward the ceiling following it with your eyes, 8 reps per side.</p>
+      </div>
+    </div>
+    {{ m.page_footer('Mobility') }}
+  </div>
+</div>
+
+<!-- ============================== SCIENCE OF MUSCLE GROWTH ============================== -->
+<div class="page standard" id="science-of-muscle-growth" data-bookmark data-bookmark-label="Science of Muscle Growth" data-bookmark-level="1">
+  <div class="page-content">
+    {{ m.page_header('The Science', 7) }}
+    <div class="eyebrow">07 &middot; The Science</div>
+    <h1>Science of Muscle Growth</h1>
+    <p class="lede">Understanding why this program is built the way it is starts with understanding what actually makes a muscle grow.</p>
+    <p>Muscle growth, or hypertrophy, is driven by three overlapping mechanisms: <strong>mechanical tension</strong> (the force a muscle produces against resistance), <strong>metabolic stress</strong> (the fatigue-related byproduct buildup from sustained effort), and <strong>muscle damage</strong> (microscopic tissue disruption that triggers repair and adaptation). Traditional gym programming leans heavily on mechanical tension by adding weight over time. This program leans more heavily on the other two.</p>
+    <div class="card-grid" style="margin-top:12pt;">
+      <div class="card">
+        <h4 class="text-primary">Mechanical Tension</h4>
+        <p style="font-size:var(--fs-small);">Still present in this program through full range of motion and paused reps, which increase the time a muscle spends producing force even at a fixed 5kg.</p>
+      </div>
+      <div class="card">
+        <h4 class="text-primary">Metabolic Stress</h4>
+        <p style="font-size:var(--fs-small);">Built deliberately through higher rep ranges, shorter rest periods, and mechanical drop sets, which push a muscle closer to genuine fatigue than a single moderate-rep set could.</p>
+      </div>
+      <div class="card">
+        <h4 class="text-primary">Muscle Damage</h4>
+        <p style="font-size:var(--fs-small);">Driven primarily by the slow, controlled eccentric (lowering) phase emphasized throughout this book's tempo prescriptions.</p>
+      </div>
+    </div>
+    <p style="margin-top:12pt;">Research on resistance training consistently shows that a wide range of rep ranges &mdash; from roughly 6 to 30 reps per set &mdash; can build comparable muscle when a set is taken close to genuine fatigue. This is the central finding that makes a fixed 5kg dumbbell program viable: you do not need heavy weight to build muscle, you need enough total effort and enough total volume performed close to failure over time.</p>
+    {{ m.callout('info', 'The practical takeaway', 'You are not at a disadvantage training with fixed 5kg dumbbells. You simply need to work closer to genuine fatigue, more often, using tempo and range of motion as your primary tools.') }}
+    {{ m.page_footer('Science of Muscle Growth') }}
+  </div>
+</div>
+
+<!-- ============================== PROGRESSIVE OVERLOAD ============================== -->
+<div class="page standard" id="progressive-overload" data-bookmark data-bookmark-label="Progressive Overload" data-bookmark-level="1">
+  <div class="page-content">
+    {{ m.page_header('The Science', 8) }}
+    <div class="eyebrow">08 &middot; The Science</div>
+    <h1>Progressive Overload Without Added Weight</h1>
+    <p class="lede">Progressive overload means doing slightly more work over time. Adding weight is only one of at least six ways to achieve it — and it's the only one unavailable to you in this program.</p>
+    <div class="card-grid" style="margin-top:12pt;">
+      <div class="card"><h4 class="text-accent mb-0">1. Tempo</h4><p style="font-size:var(--fs-small);">A 4-second lowering phase creates dramatically more time under tension than a 1-second one, at the exact same weight.</p></div>
+      <div class="card"><h4 class="text-accent mb-0">2. Pauses</h4><p style="font-size:var(--fs-small);">A 2-second pause at the hardest point of a rep removes momentum entirely and increases difficulty without touching the load.</p></div>
+      <div class="card"><h4 class="text-accent mb-0">3. Range of Motion</h4><p style="font-size:var(--fs-small);">A deeper squat or a fuller stretch on a Romanian Deadlift recruits more muscle fiber through a longer arc.</p></div>
+      <div class="card"><h4 class="text-accent mb-0">4. Density</h4><p style="font-size:var(--fs-small);">Performing the same sets and reps in less total rest time increases the metabolic demand of the session.</p></div>
+      <div class="card"><h4 class="text-accent mb-0">5. Unilateral Loading</h4><p style="font-size:var(--fs-small);">One arm or leg working against 5kg experiences a relatively heavier stimulus than both limbs sharing it.</p></div>
+      <div class="card"><h4 class="text-accent mb-0">6. Mechanical Drop Sets</h4><p style="font-size:var(--fs-small);">Moving immediately from a primary exercise to a slightly easier variation of it the instant you reach fatigue extends the set well past the point a fixed load alone would allow.</p></div>
+    </div>
+    <p style="margin-top:14pt;">This book's 12-week structure introduces these six levers in a deliberate order: Phase 1 builds technique with none of them pushed hard, Phase 2 introduces tempo and density, and Phase 3 combines unilateral loading with mechanical drop sets for the most demanding training of the program. See the <strong><a href="#the-12-week-program" class="inline-link">12-Week Program</a></strong> chapter for the exact week-by-week rollout.</p>
+    {{ m.page_footer('Progressive Overload') }}
+  </div>
+</div>
+
+<!-- ============================== NUTRITION 1: PROTEIN, CALORIES ============================== -->
+<div class="page standard" id="nutrition" data-bookmark data-bookmark-label="Nutrition" data-bookmark-level="1">
+  <div class="page-content">
+    {{ m.page_header('The Science', 9) }}
+    <div class="eyebrow">09 &middot; The Science</div>
+    <h1>Nutrition</h1>
+    <p class="lede">Training provides the stimulus for change. Nutrition provides the raw material. Neither replaces the other.</p>
+    <h4 class="text-primary">Protein Guide</h4>
+    <p>Protein supplies the amino acids your body uses to repair and build the muscle tissue broken down during training. A commonly cited target for people strength training regularly is roughly 1.6-2.2g of protein per kilogram of bodyweight per day, spread across 3-4 meals. Reaching this target consistently matters far more than the exact number — a good rule of thumb is to include a palm-sized portion of a protein source at every meal.</p>
+    <h4 class="text-primary">Calories Explained</h4>
+    <p>Bodyweight change is governed by energy balance: consistently eating more calories than you burn leads to weight gain over time, and consistently eating fewer leads to weight loss. For building muscle, a small calorie surplus (roughly 200-300 calories above maintenance) supports growth without excessive fat gain. For fat loss while preserving muscle, a moderate deficit (roughly 300-500 calories below maintenance) combined with adequate protein and continued resistance training is the well-supported approach.</p>
+    <div class="card-grid">
+      <div class="card"><h4 class="mb-0 text-emerald">To Build Muscle</h4><p style="font-size:var(--fs-small);">Small calorie surplus + 1.6-2.2g/kg protein + progressive training.</p></div>
+      <div class="card"><h4 class="mb-0 text-warning">To Maintain</h4><p style="font-size:var(--fs-small);">Calories at maintenance + same protein target + continued training.</p></div>
+      <div class="card"><h4 class="mb-0 text-danger">To Lose Fat</h4><p style="font-size:var(--fs-small);">Moderate calorie deficit + same or slightly higher protein + continued resistance training to preserve muscle.</p></div>
+    </div>
+    {{ m.page_footer('Nutrition') }}
+  </div>
+</div>
+
+<!-- ============================== NUTRITION 2: MEAL TIMING, HYDRATION ============================== -->
+<div class="page standard">
+  <div class="page-content">
+    {{ m.page_header('The Science', 9) }}
+    <h4 class="text-primary">Meal Timing</h4>
+    <p>Total daily protein and calorie intake matter far more than precise timing. That said, having a meal containing protein and carbohydrates within roughly 2 hours before or after training helps support performance and recovery, and spreading protein evenly across the day (rather than in one large meal) slightly improves how effectively it's used for muscle repair.</p>
+    <h4 class="text-primary">Hydration</h4>
+    <p>Even mild dehydration measurably reduces strength and endurance performance. A simple practical target is to drink water consistently throughout the day and to have a glass of water within 30 minutes before training. Thirst, pale urine color, and steady energy are more useful daily indicators than any single fixed number of liters.</p>
+    <h4 class="text-primary">Healthy Snack List</h4>
+    <div class="chip-row">
+      {{ m.chip('Greek yogurt + berries', 'emerald') }}{{ m.chip('Boiled eggs', 'emerald') }}{{ m.chip('Cottage cheese', 'emerald') }}{{ m.chip('Mixed nuts', 'emerald') }}{{ m.chip('Apple + peanut butter', 'emerald') }}{{ m.chip('Roasted chickpeas', 'emerald') }}{{ m.chip('Protein shake', 'emerald') }}{{ m.chip('Hummus + vegetables', 'emerald') }}
+    </div>
+    <h4 class="text-primary" style="margin-top:14pt;">Simple Meal Ideas</h4>
+    <ul>
+      <li>Scrambled eggs, oats, and mixed berries</li>
+      <li>Grilled chicken, rice, and roasted vegetables</li>
+      <li>Lentil and vegetable stew with wholegrain bread</li>
+      <li>Tuna, white beans, and mixed greens with olive oil</li>
+      <li>Greek yogurt bowl with granola, honey, and fruit</li>
+    </ul>
+    {{ m.page_footer('Nutrition') }}
+  </div>
+</div>
+
+<!-- ============================== NUTRITION 3: SHOPPING LIST, SUPPLEMENTS ============================== -->
+<div class="page standard">
+  <div class="page-content">
+    {{ m.page_header('The Science', 9) }}
+    <h4 class="text-primary">Shopping List</h4>
+    <div class="card-grid cols-3">
+      <div class="card"><h4 class="mb-0">Protein</h4><p style="font-size:var(--fs-small);">Eggs, chicken breast, Greek yogurt, cottage cheese, canned tuna, tofu, lentils, whey protein powder.</p></div>
+      <div class="card"><h4 class="mb-0">Carbohydrates</h4><p style="font-size:var(--fs-small);">Oats, rice, potatoes, wholegrain bread, fruit, beans.</p></div>
+      <div class="card"><h4 class="mb-0">Fats &amp; Extras</h4><p style="font-size:var(--fs-small);">Olive oil, mixed nuts, avocado, mixed vegetables, herbs and spices.</p></div>
+    </div>
+    <h4 class="text-primary" style="margin-top:16pt;">Supplements (Evidence-Based Only)</h4>
+    <table class="mini-table">
+      <tr><th>Supplement</th><th>What the evidence supports</th></tr>
+      <tr><td>Creatine monohydrate</td><td>One of the most well-studied supplements for supporting strength and training performance, typically 3-5g daily.</td></tr>
+      <tr><td>Whey or plant protein powder</td><td>A convenient way to help reach daily protein targets — not superior to whole food protein, just more practical.</td></tr>
+      <tr><td>Vitamin D</td><td>Commonly supplemented by people with limited sun exposure; check levels with a healthcare provider where possible.</td></tr>
+      <tr><td>Caffeine</td><td>Well-supported for modestly improving training performance and focus in most individuals.</td></tr>
+    </table>
+    {{ m.callout('warning', 'A note on supplements', 'No supplement compensates for inconsistent training, insufficient protein, or inadequate sleep. Consult a healthcare provider before starting any new supplement, especially if you take medication or have a medical condition.') }}
+    {{ m.page_footer('Nutrition') }}
+  </div>
+</div>
+
+<!-- ============================== RECOVERY ============================== -->
+<div class="page standard" id="recovery" data-bookmark data-bookmark-label="Recovery" data-bookmark-level="1">
+  <div class="page-content">
+    {{ m.page_header('The Science', 10) }}
+    <div class="eyebrow">10 &middot; The Science</div>
+    <h1>Recovery</h1>
+    <p class="lede">Muscle is built during recovery, not during the workout itself. The session creates the stimulus; sleep, nutrition, and rest turn it into progress.</p>
+    <div class="card-grid">
+      <div class="card">
+        <h4 class="text-primary">Sleep</h4>
+        <p style="font-size:var(--fs-small);">Aim for 7-9 hours per night. Sleep is when the majority of muscle repair and growth hormone release occurs — it is arguably the single highest-leverage recovery tool available to you, and it's free.</p>
+      </div>
+      <div class="card">
+        <h4 class="text-primary">Managing Soreness</h4>
+        <p style="font-size:var(--fs-small);">Mild muscle soreness 24-48 hours after training (DOMS) is normal, especially early in the program or after a new exercise. Light movement, walking, and gentle stretching help more than complete inactivity.</p>
+      </div>
+      <div class="card">
+        <h4 class="text-primary">Signs You Need More Recovery</h4>
+        <p style="font-size:var(--fs-small);">Performance dropping across multiple sessions, unusually high resting heart rate, persistent fatigue, or irritability are signs to prioritize sleep, reduce intensity for a few days, or move your next deload earlier.</p>
+      </div>
+      <div class="card">
+        <h4 class="text-primary">Stress Management</h4>
+        <p style="font-size:var(--fs-small);">Chronic life stress raises cortisol and can blunt recovery. Simple daily practices — a short walk outside, a few minutes of slow breathing, or a consistent wind-down routine before bed — meaningfully support training adaptation.</p>
+      </div>
+    </div>
+    {{ m.callout('info', 'Deload weeks exist for this exact reason', 'Weeks 4 and 8 of this program are built-in deload weeks. Take them seriously even on weeks you feel strong — they are what allow the following phase to be harder.') }}
+    {{ m.page_footer('Recovery') }}
+  </div>
+</div>
+
+<!-- ============================== WEEKLY SCHEDULE ============================== -->
+<div class="page standard" id="weekly-schedule" data-bookmark data-bookmark-label="Weekly Schedule" data-bookmark-level="1">
+  <div class="page-content">
+    {{ m.page_header('The Program', 11) }}
+    <div class="eyebrow">11 &middot; The Program</div>
+    <h1>Weekly Schedule</h1>
+    <p class="lede">The same seven-day template repeats for all twelve weeks. Only the sets, reps, tempo, and rest change between phases — see the <a href="#the-12-week-program" class="inline-link">12-Week Program</a> chapter for those numbers.</p>
+    <table class="program-table" style="margin-top:16pt;">
+      <tr><th>Day</th><th>Session</th><th>Focus</th></tr>
+      {% for d in program.weekly_template %}
+      <tr>
+        <td><strong>{{ d.day }}</strong></td>
+        <td>{% if d.session_key != 'rest' %}<a href="#session-{{ d.session_key.replace('_','-') }}" class="inline-link">{{ d.label }}</a>{% else %}{{ d.label }}{% endif %}</td>
+        <td>{{ program.sessions[d.session_key].title.split('—')[1] if '—' in program.sessions[d.session_key].title else '—' }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {{ m.callout('tip', 'This schedule is a template, not a calendar', 'You do not need to start on a Monday. Shift the seven-day rotation to fit your week, but keep the order — Push, Pull, Legs, Rest, Push, Pull, Legs — intact, since each session is designed to give the muscles worked the day before adequate recovery time.') }}
+    {{ m.page_footer('Weekly Schedule') }}
+  </div>
+</div>
+
+<!-- ============================== 12-WEEK PROGRAM: OVERVIEW ============================== -->
+<div class="page standard" id="the-12-week-program" data-bookmark data-bookmark-label="The 12-Week Program" data-bookmark-level="1">
+  <div class="page-content">
+    {{ m.page_header('The Program', 12) }}
+    <div class="eyebrow">12 &middot; The Program</div>
+    <h1>The 12-Week Program</h1>
+    <p class="lede">{{ program.principle_statement }}</p>
+    <div class="card-grid" style="margin-top:14pt;">
+      {% for ph in program.phases %}
+      <div class="card">
+        <div class="eyebrow">Phase {{ ph.phase_number }} &middot; Weeks {{ ph.weeks }}</div>
+        <h4 class="mb-0">{{ ph.name }}</h4>
+        <p style="font-size:var(--fs-small);">{{ ph.goal }}</p>
+        <table class="mini-table">
+          <tr><td><strong>Sets</strong></td><td>{{ ph.sets }}</td></tr>
+          <tr><td><strong>Reps</strong></td><td>{{ ph.reps }}</td></tr>
+          <tr><td><strong>Tempo</strong></td><td>{{ ph.tempo }}</td></tr>
+          <tr><td><strong>Rest</strong></td><td>{{ ph.rest }}</td></tr>
+        </table>
+      </div>
+      {% endfor %}
+    </div>
+    {{ m.page_footer('12-Week Program') }}
+  </div>
+</div>
+
+<!-- ============================== 12-WEEK PROGRAM: DELOAD PROTOCOL ============================== -->
+<div class="page standard">
+  <div class="page-content">
+    {{ m.page_header('The Program', 12) }}
+    <h3>Deload Protocol — Weeks {{ program.deload_weeks|join(' and ') }}</h3>
+    <p>{{ program.deload_protocol.note }}</p>
+    <table class="mini-table">
+      <tr><th>Sets</th><th>Reps</th><th>Tempo</th><th>Rest</th></tr>
+      <tr><td>{{ program.deload_protocol.sets }}</td><td>{{ program.deload_protocol.reps }}</td><td>{{ program.deload_protocol.tempo }}</td><td>{{ program.deload_protocol.rest }}</td></tr>
+    </table>
+    <h3 style="margin-top:20pt;">Week 12 Benchmark Tests</h3>
+    <p>Retest each of the following, exactly as you tested in Week 1, and log the results in your <a href="#progress-tracker" class="inline-link">Progress Tracker</a>.</p>
+    <table class="mini-table">
+      <tr><th>Exercise</th><th>Test Protocol</th></tr>
+      {% for b in program.benchmark_tests %}
+      <tr><td>{{ b.exercise }}</td><td>{{ b.test }}</td></tr>
+      {% endfor %}
+    </table>
+    {{ m.page_footer('12-Week Program') }}
+  </div>
+</div>
+
+<!-- ============================== 12-WEEK PROGRAM: FULL WEEK TABLE ============================== -->
+<div class="page standard">
+  <div class="page-content">
+    {{ m.page_header('The Program', 12) }}
+    <h3>Week-by-Week Progression</h3>
+    <table class="program-table">
+      <tr><th>Wk</th><th>Phase</th><th>Focus</th><th>Sets</th><th>Reps</th><th>Tempo</th><th>Rest</th></tr>
+      {% for w in program.week_table %}
+      <tr>
+        <td><span class="week-badge {{ 'deload' if w.deload else '' }}">{{ w.week }}</span></td>
+        <td>{{ w.phase }}</td>
+        <td style="font-size:9.5pt;">{{ w.focus }}</td>
+        <td>{{ w.sets }}</td>
+        <td>{{ w.reps }}</td>
+        <td>{{ w.tempo }}</td>
+        <td>{{ w.rest }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {{ m.page_footer('12-Week Program') }}
+  </div>
+</div>
+
+{% macro session_table(session) %}
+<table class="mini-table">
+  <tr><th>Exercise</th><th>Category</th><th>Target</th></tr>
+  {% for exid in session.exercises %}
+  {% set ex = ex_by_id[exid] %}
+  <tr><td><strong><a href="#exercise-{{ ex.id }}" class="inline-link">{{ ex.name }}</a></strong></td><td>{{ ex.category }}</td><td>{{ ex.muscles_primary|join(', ') }}</td></tr>
+  {% endfor %}
+</table>
+{% endmacro %}
+
+<!-- ============================== PUSH CHAPTER DIVIDER ============================== -->
+<div class="page chapter-divider" id="push-chapter" data-bookmark data-bookmark-label="Push Chapter" data-bookmark-level="1">
+  <div class="page-content chapter-opener">
+    <div class="chapter-num">13</div>
+    <div class="eyebrow">The Program</div>
+    <div class="accent-bar"></div>
+    <h1>Push Chapter</h1>
+    <p class="lede">Chest, shoulders, and triceps — built entirely from floor presses, push-up variations, and overhead work.</p>
+  </div>
+</div>
+
+<div class="page standard">
+  <div class="page-content">
+    {{ m.page_header('Push Chapter', 13) }}
+    <h3 id="session-push-a">{{ program.sessions.push_a.title }}</h3>
+    <p style="font-size:var(--fs-small); color:var(--color-ink-soft);">Use the sets, reps, tempo, and rest for your current week from the <a href="#the-12-week-program" class="inline-link">12-Week Program</a> chapter — the exercise order below stays the same throughout the program.</p>
+    {{ session_table(program.sessions.push_a) }}
+    <h3 id="session-push-b" style="margin-top:22pt;">{{ program.sessions.push_b.title }}</h3>
+    {{ session_table(program.sessions.push_b) }}
+    {{ m.callout('tip', 'Session sequencing', 'Perform the compound press (Floor Press or Feet-Elevated Push-up) first while fresh, save Lateral Raise and Overhead Triceps Extension for the end of the session as isolation finishers.') }}
+    {{ m.page_footer('Push Chapter') }}
+  </div>
+</div>
+
+<!-- ============================== PULL CHAPTER DIVIDER ============================== -->
+<div class="page chapter-divider" id="pull-chapter" data-bookmark data-bookmark-label="Pull Chapter" data-bookmark-level="1">
+  <div class="page-content chapter-opener">
+    <div class="chapter-num">14</div>
+    <div class="eyebrow">The Program</div>
+    <div class="accent-bar"></div>
+    <h1>Pull Chapter</h1>
+    <p class="lede">Back, rear shoulders, and biceps — carried almost entirely by rows, since no pull-up bar is available.</p>
+  </div>
+</div>
+
+<div class="page standard">
+  <div class="page-content">
+    {{ m.page_header('Pull Chapter', 14) }}
+    <h3 id="session-pull-a">{{ program.sessions.pull_a.title }}</h3>
+    {{ session_table(program.sessions.pull_a) }}
+    <h3 id="session-pull-b" style="margin-top:22pt;">{{ program.sessions.pull_b.title }}</h3>
+    {{ session_table(program.sessions.pull_b) }}
+    {{ m.callout('info', 'Why rows carry this chapter', 'Without a pull-up bar, vertical pulling is not available at home, so this program builds back thickness and width almost entirely through horizontal rowing variations performed at a deliberately slow tempo and, later in the program, one arm at a time.') }}
+    {{ m.page_footer('Pull Chapter') }}
+  </div>
+</div>
+
+<!-- ============================== LEG CHAPTER DIVIDER ============================== -->
+<div class="page chapter-divider" id="leg-chapter" data-bookmark data-bookmark-label="Leg Chapter" data-bookmark-level="1">
+  <div class="page-content chapter-opener">
+    <div class="chapter-num">15</div>
+    <div class="eyebrow">The Program</div>
+    <div class="accent-bar"></div>
+    <h1>Leg Chapter</h1>
+    <p class="lede">Quads, hamstrings, glutes, and calves — trained with squats, hinges, lunges, and unilateral variations.</p>
+  </div>
+</div>
+
+<div class="page standard">
+  <div class="page-content">
+    {{ m.page_header('Leg Chapter', 15) }}
+    <h3 id="session-legs-a">{{ program.sessions.legs_a.title }}</h3>
+    {{ session_table(program.sessions.legs_a) }}
+    <h3 id="session-legs-b" style="margin-top:22pt;">{{ program.sessions.legs_b.title }}</h3>
+    {{ session_table(program.sessions.legs_b) }}
+    {{ m.callout('tip', 'Where the real overload lives', 'Legs are the muscle group most limited by a fixed 5kg load, which is why this chapter leans hardest on unilateral work: Split Squat progressing to Bulgarian Split Squat, and Romanian Deadlift progressing to Single-Leg Romanian Deadlift, are the two most important progressions in the entire book.') }}
+    {{ m.page_footer('Leg Chapter') }}
+  </div>
+</div>
+
+<!-- ============================== CORE CHAPTER DIVIDER ============================== -->
+<div class="page chapter-divider" id="core-chapter" data-bookmark data-bookmark-label="Core Chapter" data-bookmark-level="1">
+  <div class="page-content chapter-opener">
+    <div class="chapter-num">16</div>
+    <div class="eyebrow">The Program</div>
+    <div class="accent-bar"></div>
+    <h1>Core Chapter</h1>
+    <p class="lede">A strong core protects your spine during every hinge and press in this book — trained entirely with bodyweight.</p>
+  </div>
+</div>
+
+<div class="page standard">
+  <div class="page-content">
+    {{ m.page_header('Core Chapter', 16) }}
+    <p class="lede">Core work appears at the end of Legs B every week, plus as an optional 5-minute add-on to any session. None of it requires equipment.</p>
+    {{ session_table({'exercises': ['plank','russian-twist','leg-raise','mountain-climbers','dead-bug']}) }}
+    {{ m.callout('info', 'Programming note', 'Because the core is worked indirectly during every Push, Pull, and Leg session through bracing, 2-3 dedicated core sessions per week is sufficient — more is rarely necessary.') }}
+    {{ m.page_footer('Core Chapter') }}
+  </div>
+</div>
+
+<!-- ============================== STRETCHING ============================== -->
+<div class="page standard" id="stretching" data-bookmark data-bookmark-label="Stretching" data-bookmark-level="1">
+  <div class="page-content">
+    {{ m.page_header('The Program', 17) }}
+    <div class="eyebrow">17 &middot; The Program</div>
+    <h1>Stretching</h1>
+    <p class="lede">Spend 5 minutes after every session on these static stretches, holding each for 20-30 seconds per side.</p>
+    <div class="card-grid cols-3">
+      <div class="card"><h4 class="mb-0">Chest Doorway Stretch</h4><p style="font-size:var(--fs-small);">Forearm against a wall, gently rotate away.</p></div>
+      <div class="card"><h4 class="mb-0">Overhead Triceps Stretch</h4><p style="font-size:var(--fs-small);">One arm bent overhead, gently pull the elbow.</p></div>
+      <div class="card"><h4 class="mb-0">Kneeling Hip Flexor Stretch</h4><p style="font-size:var(--fs-small);">Half-kneeling lunge, gently push the hips forward.</p></div>
+      <div class="card"><h4 class="mb-0">Standing Hamstring Stretch</h4><p style="font-size:var(--fs-small);">Heel on the floor, hinge forward with a flat back.</p></div>
+      <div class="card"><h4 class="mb-0">Child's Pose</h4><p style="font-size:var(--fs-small);">Kneel and reach forward, releasing the lower back.</p></div>
+      <div class="card"><h4 class="mb-0">Cross-Body Shoulder Stretch</h4><p style="font-size:var(--fs-small);">Pull one arm across the chest gently.</p></div>
+    </div>
+    {{ m.page_footer('Stretching') }}
+  </div>
+</div>
+
+<!-- ============================== EXERCISE ENCYCLOPEDIA DIVIDER ============================== -->
+<div class="page chapter-divider" id="exercise-encyclopedia" data-bookmark data-bookmark-label="Exercise Encyclopedia" data-bookmark-level="1">
+  <div class="page-content chapter-opener">
+    <div class="chapter-num">18</div>
+    <div class="eyebrow">Reference &amp; Tracking</div>
+    <div class="accent-bar"></div>
+    <h1>Exercise Encyclopedia</h1>
+    <p class="lede">Every exercise in this program, on its own page: setup, execution, breathing, tempo, common mistakes, pro tips, progressions, regressions, and safety notes.</p>
+  </div>
+</div>
+
+<div class="page standard" id="exercise-index">
+  <div class="page-content">
+    {{ m.page_header('Exercise Encyclopedia', 18) }}
+    <div class="eyebrow">Exercise Encyclopedia &middot; Index</div>
+    <h1>Exercise Index</h1>
+    <p class="lede">Every exercise in this book, alphabetically. Tap a name to jump straight to its page.</p>
+    <div class="card-grid">
+      {% for letter, group in index_by_letter.items() %}
+      <div>
+        <h3 style="margin-top:14pt;">{{ letter }}</h3>
+        <ul style="list-style:none; padding-left:0;">
+          {% for ex in group %}
+          <li><a href="#exercise-{{ ex.id }}" class="inline-link">{{ ex.name }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+    {{ m.page_footer('Exercise Index') }}
+  </div>
+</div>
+
+{% for category in ['Push', 'Pull', 'Legs', 'Core'] %}
+<div class="page chapter-divider">
+  <div class="page-content chapter-opener sub">
+    <div class="eyebrow">Exercise Encyclopedia</div>
+    <div class="accent-bar"></div>
+    <h1>{{ category }} Exercises</h1>
+    <p class="lede">{{ exercises_by_category[category]|length }} exercises</p>
+  </div>
+</div>
+{% for ex in exercises_by_category[category] %}
+{% include 'exercise_page.html' %}
+{% endfor %}
+{% endfor %}
+
+<!-- ============================== WORKOUT LOGS ============================== -->
+<div class="page standard" id="workout-logs" data-bookmark data-bookmark-label="Workout Logs" data-bookmark-level="1">
+  <div class="page-content">
+    {{ m.page_header('Reference & Tracking', 19) }}
+    <div class="eyebrow">19 &middot; Reference &amp; Tracking</div>
+    <h1>Workout Log</h1>
+    <p class="lede">One page per week, covering all seven scheduled sessions. Print the current week before you train, and log the honest number, not the target.</p>
+    {{ m.callout('tip', 'How to use this log', 'Fill in Sets Completed and RPE immediately after each session while it is fresh. If RPE sits at 6 or below for two sessions in a row, that is your cue to add a pause, slow the tempo, or move to the next exercise progression.') }}
+    {{ m.page_footer('Workout Log') }}
+  </div>
+</div>
+{% for w in program.week_table %}
+{% include 'workout_log_week.html' %}
+{% endfor %}
+
+<!-- ============================== PROGRESS TRACKER ============================== -->
+<div class="page standard" id="progress-tracker" data-bookmark data-bookmark-label="Progress Tracker" data-bookmark-level="1">
+  <div class="page-content">
+    {{ m.page_header('Reference & Tracking', 20) }}
+    <div class="eyebrow">20 &middot; Reference &amp; Tracking</div>
+    <h1>Progress Tracker</h1>
+    <p class="lede">A weekly habit tracker for all 12 weeks, plus your personal record progression across the program.</p>
+    {{ m.callout('info', 'Why habits, not just numbers', 'The habits on these pages — training, protein, water, sleep, steps, stretching, recovery — are the inputs. Your workout log and measurements are the outputs. Track both and the connection between them becomes obvious fast.') }}
+    {{ m.page_footer('Progress Tracker') }}
+  </div>
+</div>
+{% for w in program.week_table %}
+{% include 'habit_tracker_week.html' %}
+{% endfor %}
+<div class="page standard">
+  <div class="page-content">
+    {{ m.page_header('Reference & Tracking', 20) }}
+    <h3>Personal Records</h3>
+    <p class="lede" style="font-size:var(--fs-small);">Retest each benchmark at Weeks 1, 6, and 12 and log your best controlled result.</p>
+    <table class="mini-table">
+      <tr><th>Exercise</th><th>Best Reps (Week 1)</th><th>Best Reps (Week 6)</th><th>Best Reps (Week 12)</th></tr>
+      {% for b in program.benchmark_tests %}
+      <tr><td>{{ b.exercise }}</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+      {% endfor %}
+    </table>
+    {{ m.page_footer('Personal Records') }}
+  </div>
+</div>
+
+<!-- ============================== BODY MEASUREMENTS ============================== -->
+<div class="page standard" id="body-measurements" data-bookmark data-bookmark-label="Body Measurements" data-bookmark-level="1">
+  <div class="page-content">
+    {{ m.page_header('Reference & Tracking', 21) }}
+    <div class="eyebrow">21 &middot; Reference &amp; Tracking</div>
+    <h1>Body Measurements</h1>
+    <p class="lede">Measure at the start of the program and at the end of each training phase — Weeks 1, 4, 8, and 12 — for meaningful comparison points without unnecessary repetition.</p>
+    {{ m.callout('tip', 'Measuring consistently', 'Measure at the same time of day, ideally before eating or training, and relax the muscle being measured rather than flexing it, for the most consistent comparison between checkpoints.') }}
+    {{ m.page_footer('Body Measurements') }}
+  </div>
+</div>
+{% for wk in program.progress_checkpoints %}
+{% include 'measurements_week.html' %}
+{% endfor %}
+
+<!-- ============================== PROGRESS PHOTOS ============================== -->
+<div class="page standard" id="progress-photos" data-bookmark data-bookmark-label="Progress Photos" data-bookmark-level="1">
+  <div class="page-content">
+    {{ m.page_header('Reference & Tracking', 22) }}
+    <div class="eyebrow">22 &middot; Reference &amp; Tracking</div>
+    <h1>Progress Photos</h1>
+    <p class="lede">Front, side, and back, at the same four checkpoints as your measurements — Weeks 1, 4, 8, and 12.</p>
+    {{ m.callout('info', 'Why photos matter more than the scale', 'Bodyweight alone can stay flat while visible body composition changes significantly, especially in a beginner building muscle and losing fat at the same time. Photos catch changes the scale cannot.') }}
+    {{ m.page_footer('Progress Photos') }}
+  </div>
+</div>
+{% for wk in program.progress_checkpoints %}
+{% include 'photos_week.html' %}
+{% endfor %}
+
+<!-- ============================== FAQS ============================== -->
+<div class="page standard" id="faqs" data-bookmark data-bookmark-label="FAQs" data-bookmark-level="1">
+  <div class="page-content">
+    {{ m.page_header('Reference & Tracking', 23) }}
+    <div class="eyebrow">23 &middot; Reference &amp; Tracking</div>
+    <h1>FAQs</h1>
+    <div class="card-grid">
+      <div class="card">
+        <h4 class="mb-0">Will 5kg dumbbells actually build muscle?</h4>
+        <p style="font-size:var(--fs-small);">Yes, provided sets are taken close to genuine fatigue. Research shows a wide range of loads can build comparable muscle when effort and volume are managed correctly — which is exactly what this program's tempo, density, and unilateral progressions are designed to do.</p>
+      </div>
+      <div class="card">
+        <h4 class="mb-0">What if an exercise still feels too easy even at high reps?</h4>
+        <p style="font-size:var(--fs-small);">Move to the listed progression for that exercise — usually a unilateral variation, a slower tempo, or a mechanical drop set — rather than simply doing more reps of the same movement indefinitely.</p>
+      </div>
+      <div class="card">
+        <h4 class="mb-0">Can I do this program with only one dumbbell?</h4>
+        <p style="font-size:var(--fs-small);">Most exercises can be adapted to a single dumbbell by training one side at a time, which is actually consistent with this program's emphasis on unilateral overload. Two-handed exercises like the Floor Press will need to be performed one arm at a time instead.</p>
+      </div>
+      <div class="card">
+        <h4 class="mb-0">What if I miss a session?</h4>
+        <p style="font-size:var(--fs-small);">Simply continue with the next session in the sequence rather than trying to make it up. Consistency across the full 12 weeks matters more than a perfect, uninterrupted streak.</p>
+      </div>
+      <div class="card">
+        <h4 class="mb-0">Should I do cardio alongside this program?</h4>
+        <p style="font-size:var(--fs-small);">Optional low-intensity cardio like walking supports recovery and cardiovascular health without interfering with strength progress. Keep any additional high-intensity cardio modest so it does not compete with recovery from resistance training.</p>
+      </div>
+      <div class="card">
+        <h4 class="mb-0">What happens after Week 12?</h4>
+        <p style="font-size:var(--fs-small);">Use your Week 12 benchmark results to start a new 12-week cycle, applying an additional level of progression from the start — shorter rest periods, longer paused reps, or beginning immediately at unilateral variations.</p>
+      </div>
+    </div>
+    {{ m.page_footer('FAQs') }}
+  </div>
+</div>
+
+<!-- ============================== GLOSSARY ============================== -->
+<div class="page standard" id="glossary" data-bookmark data-bookmark-label="Glossary" data-bookmark-level="1">
+  <div class="page-content">
+    {{ m.page_header('Reference & Tracking', 24) }}
+    <div class="eyebrow">24 &middot; Reference &amp; Tracking</div>
+    <h1>Glossary</h1>
+    <table class="mini-table">
+      <tr><th>Term</th><th>Meaning</th></tr>
+      <tr><td><strong>Tempo</strong></td><td>The speed of each phase of a rep, written as four numbers: lowering / bottom pause / lifting / top pause, all in seconds.</td></tr>
+      <tr><td><strong>Eccentric</strong></td><td>The lowering, lengthening phase of a repetition.</td></tr>
+      <tr><td><strong>Concentric</strong></td><td>The lifting, shortening phase of a repetition.</td></tr>
+      <tr><td><strong>Time Under Tension</strong></td><td>The total time a muscle spends under load during a set — a key lever for growth when weight cannot increase.</td></tr>
+      <tr><td><strong>Unilateral</strong></td><td>Training one limb at a time rather than both together.</td></tr>
+      <tr><td><strong>Mechanical Drop Set</strong></td><td>Continuing a set past fatigue by immediately switching to an easier variation of the same movement pattern.</td></tr>
+      <tr><td><strong>Deload</strong></td><td>A planned week of reduced training volume and intensity to support recovery.</td></tr>
+      <tr><td><strong>Hypertrophy</strong></td><td>An increase in muscle size.</td></tr>
+      <tr><td><strong>Progressive Overload</strong></td><td>The gradual increase of training demands over time, required for continued adaptation.</td></tr>
+      <tr><td><strong>DOMS</strong></td><td>Delayed Onset Muscle Soreness — the normal soreness felt 24-72 hours after unfamiliar or intense training.</td></tr>
+      <tr><td><strong>Hip Hinge</strong></td><td>A movement pattern where the hips move backward while the spine stays neutral, used in the Romanian Deadlift and Bent-over Row.</td></tr>
+      <tr><td><strong>RPE</strong></td><td>Rate of Perceived Exertion — a subjective 1-10 scale for how hard a set felt.</td></tr>
+    </table>
+    {{ m.page_footer('Glossary') }}
+  </div>
+</div>
+
+<!-- ============================== RESOURCES ============================== -->
+<div class="page standard" id="resources" data-bookmark data-bookmark-label="Resources" data-bookmark-level="1">
+  <div class="page-content">
+    {{ m.page_header('Reference & Tracking', 25) }}
+    <div class="eyebrow">25 &middot; Reference &amp; Tracking</div>
+    <h1>Resources</h1>
+    <p class="lede">Where to go for further reading and support beyond this book.</p>
+    <div class="card-grid">
+      <div class="card"><h4 class="mb-0">Video Demonstrations</h4><p style="font-size:var(--fs-small);">Every QR code throughout the <a href="#exercise-encyclopedia" class="inline-link">Exercise Encyclopedia</a> links to homedumbbellblueprint.com/videos/[exercise-name].</p></div>
+      <div class="card"><h4 class="mb-0">Printable Templates</h4><p style="font-size:var(--fs-small);">Fresh copies of the <a href="#workout-logs" class="inline-link">Workout Log</a>, <a href="#progress-tracker" class="inline-link">Progress Tracker</a>, and <a href="#body-measurements" class="inline-link">Body Measurements</a> pages are available at homedumbbellblueprint.com/templates.</p></div>
+      <div class="card"><h4 class="mb-0">Medical Guidance</h4><p style="font-size:var(--fs-small);">Consult a physician or physiotherapist for any pre-existing injury, pain that persists beyond normal muscle soreness, or before beginning training during pregnancy or postpartum recovery.</p></div>
+      <div class="card"><h4 class="mb-0">Community</h4><p style="font-size:var(--fs-small);">Share your Week 12 results and progress photos using #HomeDumbbellBlueprint.</p></div>
+    </div>
+    {{ m.page_footer('Resources') }}
+  </div>
+</div>
+
+<!-- ============================== FINAL NOTES ============================== -->
+<div class="page standard on-dark" id="final-notes" data-bookmark data-bookmark-label="Final Notes" data-bookmark-level="1">
+  <div class="page-content" style="padding-top:60pt;">
+    {{ m.page_header('Reference & Tracking', 26) }}
+    <div class="eyebrow on-dark">26 &middot; Reference &amp; Tracking</div>
+    <h1 style="color:#fff;">Final Notes</h1>
+    <p class="lede">Twelve weeks from now, you will not be the same person who read the Welcome chapter.</p>
+    <p style="color:var(--color-on-dark);">The two dumbbells on your floor will not have changed. You will have. The setup was never the limitation — the missing piece was always a program that respected the constraint instead of apologizing for it. You now have that program, written down, week by week, exercise by exercise.</p>
+    <p style="color:var(--color-on-dark);">Come back to this book at the start of every new 12-week cycle. Retest your benchmarks. Push the tempo a little further. Add a pause you skipped last time. The two dumbbells stay the same — you are the variable that keeps changing.</p>
+    <p style="color:var(--color-on-dark); margin-top:24pt;"><strong>Train hard. Recover on purpose. Show up again tomorrow.</strong></p>
+    <p style="margin-top:40pt; color:var(--color-on-dark-soft); font-size:var(--fs-caption);">— Hoss, Author &amp; Program Designer</p>
+    {{ m.page_footer('Final Notes') }}
+  </div>
+</div>
+
+</body>
+</html>

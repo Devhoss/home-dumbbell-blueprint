@@ -1,0 +1,47 @@
+{% import '_macros.html' as m %}
+<div class="page standard" id="workout-log-week-{{ w.week }}" data-bookmark data-bookmark-label="Week {{ w.week }}" data-bookmark-level="2">
+  <div class="page-content">
+    {{ m.page_header('Reference & Tracking', 19) }}
+    <div class="flex" style="justify-content:space-between; align-items:baseline;">
+      <h3 class="mb-0">Week {{ w.week }} Workout Log</h3>
+      <span class="week-badge {{ 'deload' if w.deload else '' }}">{{ w.week }}</span>
+    </div>
+    <p class="lede" style="font-size:var(--fs-small);">{{ w.phase }} &middot; {{ w.focus }}</p>
+
+    <table class="tracker-table wide">
+      <tr>
+        <th>Session</th><th>Date</th><th>Done</th><th>Sets<br>Completed</th><th>RPE<br>(1-10)</th>
+        <th>Duration</th><th>Energy<br>(1-5)</th><th>Sleep<br>(hrs)</th><th>Water</th><th>Weight<br>(opt.)</th><th>Notes</th>
+      </tr>
+      {% for d in program.weekly_template %}
+      <tr>
+        <td><strong>{{ d.label }}</strong></td>
+        <td class="blank"></td><td class="blank checkbox-cell"></td><td class="blank"></td><td class="blank"></td>
+        <td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <h4 class="mt-5">Weekly Summary</h4>
+    <div class="card-grid cols-4">
+      <div class="stat-card card"><span class="stat-value">___%</span><span class="stat-label">Consistency</span></div>
+      <div class="stat-card card"><span class="stat-value">___</span><span class="stat-label">Avg Sleep (hrs)</span></div>
+      <div class="stat-card card"><span class="stat-value">___</span><span class="stat-label">Avg Energy</span></div>
+      <div class="stat-card card"><span class="stat-value">___</span><span class="stat-label">Avg RPE</span></div>
+    </div>
+    <div class="card-grid mt-3">
+      <div class="card">
+        <h4 class="mb-0">Wins / Improvements</h4>
+        <div class="divider" style="margin:8pt 0;"></div>
+        <div class="divider" style="margin:8pt 0;"></div>
+      </div>
+      <div class="card">
+        <h4 class="mb-0">Focus for Next Week</h4>
+        <div class="divider" style="margin:8pt 0;"></div>
+        <div class="divider" style="margin:8pt 0;"></div>
+      </div>
+    </div>
+
+    {{ m.page_footer('Week ' + w.week|string + ' Workout Log') }}
+  </div>
+</div>

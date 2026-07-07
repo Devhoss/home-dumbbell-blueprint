@@ -1,0 +1,82 @@
+{% macro page_header(section, chapter_no) -%}
+<div class="page-header">
+  <span><span class="mark">BLUEPRINT</span> &nbsp;/&nbsp; {{ section }}</span>
+  <span>Chapter {{ chapter_no }}</span>
+</div>
+{%- endmacro %}
+
+{% macro page_footer(title) -%}
+<div class="page-footer">
+  <span>The Home Dumbbell Blueprint</span>
+  <span>{{ title }}</span>
+  <span class="pagenum"></span>
+</div>
+<div style="position:absolute; bottom:22pt; left:0; right:0; font-size:8.5pt;">
+  <a href="#table-of-contents" class="inline-link">&larr; Back to Table of Contents</a>
+</div>
+{%- endmacro %}
+
+{% macro exercise_footer(ex) -%}
+<div class="page-footer">
+  <span>The Home Dumbbell Blueprint</span>
+  <span>{{ ex.name }}</span>
+  <span class="pagenum"></span>
+</div>
+<div style="position:absolute; bottom:22pt; left:0; right:0; font-size:8.5pt; display:flex; justify-content:space-between;">
+  <span>{% if ex.prev_id %}<a href="#exercise-{{ ex.prev_id }}" class="inline-link">&larr; Previous: {{ ex.prev_name }}</a>{% endif %}</span>
+  <span><a href="#exercise-index" class="inline-link">Back to Exercise Index</a></span>
+  <span>{% if ex.next_id %}<a href="#exercise-{{ ex.next_id }}" class="inline-link">Next: {{ ex.next_name }} &rarr;</a>{% endif %}</span>
+</div>
+{%- endmacro %}
+
+{% macro callout(kind, label, text) -%}
+<div class="callout {{ kind }}">
+  <div class="callout-label">{{ label }}</div>
+  <div>{{ text }}</div>
+</div>
+{%- endmacro %}
+
+{% macro chip(text, kind='slate') -%}
+<span class="chip {{ kind }}">{{ text }}</span>
+{%- endmacro %}
+
+{% macro blank_illustration(kind, label='', prompt='') -%}
+<div class="illustration-frame {{ kind }}">
+  <div class="frame-label">{{ label }}</div>
+  <div class="frame-prompt">{% if prompt %}<strong>AI illustration prompt:</strong> {{ prompt }}{% endif %}</div>
+</div>
+{%- endmacro %}
+
+{% macro exercise_illustration(ex, up) -%}
+{% if ex.illustration.image %}
+<div class="illustration-frame">
+  <div class="frame-label">{{ ex.name }}</div>
+  <img src="{{ up }}/assets/illustrations/{{ ex.illustration.image }}" alt="{{ ex.illustration.alt }}"> </img>
+</div>
+{% else %}
+<div class="illustration-frame portrait">
+  <div class="frame-label">{{ ex.name }} — Hero Illustration</div>
+  <div class="frame-prompt"><strong>AI illustration prompt (abridged):</strong> {{ ex.illustration.prompt[:100] }}&hellip; <em>(full prompt in references/illustration-prompts.md)</em></div>
+</div>
+{% endif %}
+{%- endmacro %}
+
+{% macro exercise_qr(ex, up) -%}
+<div class="qr-block">
+  {% if ex.qr_path %}
+  <img class="qr-image" src="{{ up }}/{{ ex.qr_path }}" alt="QR code linking to the {{ ex.name }} video">
+  {% else %}
+  <div class="qr-placeholder"></div>
+  {% endif %}
+  <div class="qr-meta">
+    Scan for the coached video demo.<br>
+    <a href="{{ ex.video.url }}" class="qr-url">{{ ex.video.url|replace('https://', '') }}</a>
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro difficulty_dots(level) -%}
+<span class="difficulty-dots">
+  {% for i in range(1,4) %}<span class="{{ 'filled' if i <= level else '' }}"></span>{% endfor %}
+</span>
+{%- endmacro %}
